@@ -1,0 +1,19 @@
+[package]
+name = "akef-mosaic"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = { version = "0.38.0", default-features = false, features = ["glow", "default_fonts", "clipboard", "accesskit"] }
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "webp"] }
+rayon = "1.12.0"
+rfd = "0.18.0"
+rustfft = "6.4.1"
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_UI_HiDpi", "Win32_UI_WindowsAndMessaging"] }
+windows-capture = "2.0.1"
+
+[profile.release]
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 2
